@@ -30,17 +30,39 @@ export function studio(rendu) {
   const pm = new THREE.PMREMGenerator(rendu); const t = pm.fromScene(s, 0.015).texture; pm.dispose(); return t;
 }
 
+// Le verre fumé tient en deux couches, rapides à dessiner : une teinte translucide (on voit le soin et l'arche au travers)
+// et une couche de reflets ajoutée par-dessus (la lumière du studio glisse sur le verre, plus vive sur les bords).
+const FUME = '#45403B';
 export function matieres(h, t) {
-  const corps = new THREE.MeshPhysicalMaterial({ color: h.fond, roughness: 0.3, clearcoat: 0.75, clearcoatRoughness: 0.2, vertexColors: true });
+  const verreFume = new THREE.MeshPhysicalMaterial({ color: FUME, roughness: 0.1, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 0.35 });
+  const reflet = new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 2.6,
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+  const c = h.contenu || { couleur: '#E2A53B', clair: true }, teinte = new THREE.Color(c.couleur);
+  const liquide = new THREE.MeshPhysicalMaterial({ color: teinte, roughness: c.clair ? 0.16 : 0.55, clearcoat: c.clair ? 0.6 : 0, emissive: teinte.clone().multiplyScalar(c.clair ? 0.28 : 0.14),
+    transparent: c.clair, opacity: c.clair ? 0.82 : 1, depthWrite: !c.clair });
+  const paille = new THREE.MeshPhysicalMaterial({ color: 0xF4F1EA, roughness: 0.3, transparent: true, opacity: 0.6, depthWrite: false });
+  const corps = h.verre ? verreFume : new THREE.MeshPhysicalMaterial({ color: h.fond, roughness: 0.3, clearcoat: 0.75, clearcoatRoughness: 0.2, vertexColors: true });
   const bouchon = new THREE.MeshPhysicalMaterial({ color: h.bouchon, roughness: 0.34, clearcoat: 0.4, clearcoatRoughness: 0.28, vertexColors: true });
   const caoutchouc = new THREE.MeshStandardMaterial({ color: h.bouchon, roughness: 0.92, vertexColors: true });
   // l'étiquette : papier mat, avec le logo, la fenêtre et le nom en vernis brillant légèrement en relief
   const etiquette = new THREE.MeshPhysicalMaterial({ map: t.carte, roughnessMap: t.vernis, roughness: 0.86, bumpMap: t.vernis, bumpScale: -0.9, vertexColors: true });
-  const verre = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.03, transparent: true, opacity: 0.2, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.5 });
-  const liquide = new THREE.MeshPhysicalMaterial({ color: 0xE2A53B, roughness: 0.12, clearcoat: 0.8, emissive: 0x6B3A05, emissiveIntensity: 0.22 });
+  const verre = h.verre ? verreFume : new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.03, transparent: true, opacity: 0.2, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.5 });
+  const tube = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.03, transparent: true, opacity: 0.25, depthWrite: false, clearcoat: 1, envMapIntensity: 1.5 });
   const verso = t.verso ? new THREE.MeshPhysicalMaterial({ map: t.verso, roughness: 0.8, vertexColors: true }) : etiquette;
   if (h.flacon === 'galet') { corps.clearcoat = 0; corps.roughness = 0.78; }      // un savon : mat, sans vernis
-  return { corps, etiquette, verso, verre, tube: verre, liquide, poire: caoutchouc, defaut: bouchon };
+  return { corps, etiquette, verso, verre, tube, liquide, paille, poire: caoutchouc, defaut: bouchon, reflet, verreFume };
+}
+// habille un modèle chargé : chaque pièce prend sa matière, le verre reçoit sa couche de reflets, l'ordre de dessin va du dedans au dehors
+export function habiller(racine, m) {
+  const verres = [];
+  racine.traverse((o) => {
+    if (!o.isMesh) return;
+    o.material = m[o.name] || m.defaut;
+    if (o.material === m.verreFume) { o.renderOrder = 3; verres.push(o); }
+    else if (o.name === 'liquide' || o.name === 'paille') o.renderOrder = 1;
+    else if (o.material.transparent) o.renderOrder = 2;
+  });
+  verres.forEach((o) => { const r = new THREE.Mesh(o.geometry, m.reflet); r.renderOrder = 4; o.add(r); });
 }
 
 export function formeArche(l, h) {
@@ -85,12 +107,8 @@ export function creerScene({ canvas, heros, surProgres, surPret }) {
                 hauteur: (h.etiquette[1] + 60) * MM * e, largeur: 2 * r * MM * e, geste: -1 };
     p.userData = d;
     modeles.load(h.modele, (g) => {
-      g.scene.traverse((o) => {
-        if (!o.isMesh) return;
-        o.material = m[o.name] || m.defaut;
-        if (o.material.transparent) o.renderOrder = 2;
-        if (o.userData.mobile) { o.userData.y0 = o.position.y; d.mobiles.push(o); }
-      });
+      habiller(g.scene, m);
+      g.scene.traverse((o) => { if (o.isMesh && o.userData.mobile) { o.userData.y0 = o.position.y; d.mobiles.push(o); } });
       tourne.add(g.scene);
       const boite = new THREE.Box3().setFromObject(g.scene); d.hauteur = boite.max.y * e; d.largeur = (boite.max.x - boite.min.x) * e * 0.92;
     });
@@ -155,7 +173,7 @@ export function creerScene({ canvas, heros, surProgres, surPret }) {
       let sc = f.scale.x + (c.s - f.scale.x) * q;
       if (!Number.isFinite(f.position.x + f.position.z + u.tourne.rotation.y + sc)) { f.position.set(c.x, 0, c.z); u.tourne.rotation.y = c.ry; sc = c.s; }
       f.scale.setScalar(Math.max(sc, 0.0001)); f.visible = sc > 0.02;
-      u.ombre.material.opacity = 0.5 * en * borne(1 - Math.abs(c.y) * 3);
+      u.ombre.material.opacity = (heros[i].verre ? 0.36 : 0.5) * en * borne(1 - Math.abs(c.y) * 3);
 
       // pièces mobiles
       if (u.geste >= 0) {

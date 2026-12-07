@@ -5,7 +5,7 @@ export const ZONES = {"visage": "Visage", "corps": "Corps", "cheveux": "Cheveux"
 export const BESOINS = {"grasse": "Peau mixte à grasse", "seche": "Peau sèche", "sensible": "Peau sensible", "mature": "Peau mature", "terne": "Teint terne", "fermete": "Fermeté", "mains": "Mains, pieds, ongles", "secs": "Cheveux secs ou bouclés", "fins": "Cheveux fins ou qui graissent", "colores": "Cheveux colorés", "cuir": "Cuir chevelu sensible", "densite": "Perte de densité", "tous": "Tous types"};
 export const GROUPES = {"vegetal": ["Les plantes", "Huiles, beurres et extraits végétaux."], "he": ["Les huiles essentielles", "Elles parfument le soin et lui donnent son caractère."], "mineral": ["Les minéraux et la mer", "Argiles, algues, silicium et oligo-éléments."], "soin": ["Les actifs de soin", "Ils hydratent, protègent ou lissent."], "lavant": ["Ce qui lave", "Des agents lavants et moussants, la plupart dérivés du coco ou de sucres."], "base": ["L'eau et la texture", "Ce qui donne au soin sa consistance et le rend agréable à appliquer."], "conserv": ["La conservation", "Ce qui garde la formule stable et à bon pH une fois le flacon ouvert."], "arome": ["Les notes parfumées", "Des molécules odorantes, la plupart naturellement présentes dans les huiles essentielles. La réglementation demande de les nommer, car certaines personnes y sont sensibles."]};
 export const MOTIFS = {"sauge": "Sauge", "menthe": "Menthe", "olivier": "Olivier", "eucalyptus": "Eucalyptus", "romarin": "Romarin", "thym": "Thym", "chataignier": "Châtaignier", "basilic": "Basilic", "lierre": "Lierre", "tilleul": "Tilleul", "lavande": "Lavande", "geranium": "Géranium", "oranger": "Oranger", "ylang": "Ylang-ylang", "agrume": "Agrumes", "baies": "Baies", "fruit": "Fruits à huile", "pomme": "Pomme", "pin": "Pin", "ble": "Blé", "algue": "Algues", "ginkgo": "Ginkgo", "palme": "Sabal", "aloe": "Aloé", "ricin": "Ricin", "prele": "Prêle", "ruche": "Produits de la ruche", "epices": "Cannelle", "cristal": "Oligo-éléments", "goutte": "Silicium", "argile": "Argile"};
-export const HEROS = [{"cle": "renaissance", "ml": 250, "flacon": "pompe", "diametre": 54, "etiquette": [155, 120], "fond": "#FCF6F0", "arche": "#F0D8D2", "sombre": false, "bouchon": "#0C4236", "texture": "assets/labels/renaissance.webp", "vernis": "assets/labels/renaissance-vernis.webp", "modele": "assets/modeles/renaissance.glb", "ombre": "assets/modeles/ombre-renaissance.webp", "uRecto": 0.5, "uGeste": 0.14, "uInci": 0.86, "bouquet": ["assets/plantes/renaissance-lavande.svg", "assets/plantes/renaissance-sauge.svg", "assets/plantes/renaissance-agrume.svg", "assets/plantes/renaissance-thym.svg"]}, {"cle": "lait", "ml": 500, "flacon": "pompe", "diametre": 64, "etiquette": [150, 145], "fond": "#F0D8D2", "arche": "#FCF6F0", "sombre": false, "bouchon": "#0C4236", "texture": "assets/labels/lait.webp", "vernis": "assets/labels/lait-vernis.webp", "modele": "assets/modeles/lait.glb", "ombre": "assets/modeles/ombre-lait.webp", "uRecto": 0.5, "uGeste": 0.14, "uInci": 0.86, "bouquet": ["assets/plantes/lait-ylang.svg", "assets/plantes/lait-agrume.svg", "assets/plantes/lait-menthe.svg"]}, {"cle": "sh-nature", "ml": 500, "flacon": "capsule", "diametre": 64, "etiquette": [150, 145], "fond": "#0C4236", "arche": "#FCF6F0", "sombre": true, "bouchon": "#E46C48", "texture": "assets/labels/sh-nature.webp", "vernis": "assets/labels/sh-nature-vernis.webp", "modele": "assets/modeles/sh-nature.glb", "ombre": "assets/modeles/ombre-sh-nature.webp", "uRecto": 0.5, "uGeste": 0.14, "uInci": 0.86, "bouquet": ["assets/plantes/sh-nature-lavande.svg", "assets/plantes/sh-nature-sauge.svg", "assets/plantes/sh-nature-agrume.svg"]}, {"cle": "elixir-jardin", "ml": 30, "flacon": "pipette", "diametre": 31, "etiquette": [80, 50], "fond": "#FCF6F0", "arche": "#E46C48", "sombre": false, "bouchon": "#0C4236", "texture": "assets/labels/elixir-jardin.webp", "vernis": "assets/labels/elixir-jardin-vernis.webp", "modele": "assets/modeles/elixir-jardin.glb", "ombre": "assets/modeles/ombre-elixir-jardin.webp", "uRecto": 0.2, "uGeste": 0.2, "uInci": 0.66, "bouquet": ["assets/plantes/elixir-jardin-geranium.svg", "assets/plantes/elixir-jardin-ylang.svg", "assets/plantes/elixir-jardin-oranger.svg"]}, {"cle": "terre-rouge", "ml": 250, "flacon": "pot", "diametre": 84, "etiquette": [240, 40], "fond": "#EDC3B1", "arche": "#FCF6F0", "sombre": false, "bouchon": "#0C4236", "texture": "assets/labels/terre-rouge.webp", "vernis": "assets/labels/terre-rouge-vernis.webp", "modele": "assets/modeles/terre-rouge.glb", "ombre": "assets/modeles/ombre-terre-rouge.webp", "uRecto": 0.47, "uGeste": 0.86, "uInci": 0.14, "bouquet": ["assets/plantes/terre-rouge-geranium.svg", "assets/plantes/terre-rouge-menthe.svg", "assets/plantes/terre-rouge-lavande.svg"]}];
+export const HEROS = [{"cle": "renaissance", "ml": 250, "flacon": "pompe", "diametre": 54, "etiquette": [155, 120], "fond": "#FCF6F0", "arche": "#F0D8D2", "sombre": false, "bouchon": "#0C4236", "texture": "assets/labels/renaissance.webp", "vernis": "assets/labels/renaissance-vernis.webp", "modele": "assets/modeles/renaissance.glb", "ombre": "assets/modeles/ombre-renaissance.webp", "verre": true, "contenu": {"couleur": "#EBD7A6", "clair": true}, "uRecto": 0.5, "uGeste": 0.14, "uInci": 0.86, "bouquet": ["assets/plantes/renaissance-lavande.svg", "assets/plantes/renaissance-sauge.svg", "assets/plantes/renaissance-agrume.svg", "assets/plantes/renaissance-thym.svg"]}, {"cle": "lait", "ml": 500, "flacon": "pompe", "diametre": 64, "etiquette": [150, 145], "fond": "#F0D8D2", "arche": "#FCF6F0", "sombre": false, "bouchon": "#0C4236", "texture": "assets/labels/lait.webp", "vernis": "assets/labels/lait-vernis.webp", "modele": "assets/modeles/lait.glb", "ombre": "assets/modeles/ombre-lait.webp", "verre": true, "contenu": {"couleur": "#F2EADD", "clair": false}, "uRecto": 0.5, "uGeste": 0.14, "uInci": 0.86, "bouquet": ["assets/plantes/lait-ylang.svg", "assets/plantes/lait-agrume.svg", "assets/plantes/lait-menthe.svg"]}, {"cle": "sh-nature", "ml": 500, "flacon": "capsule", "diametre": 64, "etiquette": [150, 145], "fond": "#0C4236", "arche": "#FCF6F0", "sombre": true, "bouchon": "#E46C48", "texture": "assets/labels/sh-nature.webp", "vernis": "assets/labels/sh-nature-vernis.webp", "modele": "assets/modeles/sh-nature.glb", "ombre": "assets/modeles/ombre-sh-nature.webp", "verre": true, "contenu": {"couleur": "#E6C68C", "clair": true}, "uRecto": 0.5, "uGeste": 0.14, "uInci": 0.86, "bouquet": ["assets/plantes/sh-nature-lavande.svg", "assets/plantes/sh-nature-sauge.svg", "assets/plantes/sh-nature-agrume.svg"]}, {"cle": "elixir-jardin", "ml": 30, "flacon": "pipette", "diametre": 31, "etiquette": [80, 50], "fond": "#FCF6F0", "arche": "#E46C48", "sombre": false, "bouchon": "#0C4236", "texture": "assets/labels/elixir-jardin.webp", "vernis": "assets/labels/elixir-jardin-vernis.webp", "modele": "assets/modeles/elixir-jardin.glb", "ombre": "assets/modeles/ombre-elixir-jardin.webp", "verre": true, "contenu": {"couleur": "#D9A443", "clair": true}, "uRecto": 0.2, "uGeste": 0.2, "uInci": 0.66, "bouquet": ["assets/plantes/elixir-jardin-geranium.svg", "assets/plantes/elixir-jardin-ylang.svg", "assets/plantes/elixir-jardin-oranger.svg"]}, {"cle": "terre-rouge", "ml": 250, "flacon": "pot", "diametre": 84, "etiquette": [240, 40], "fond": "#EDC3B1", "arche": "#FCF6F0", "sombre": false, "bouchon": "#0C4236", "texture": "assets/labels/terre-rouge.webp", "vernis": "assets/labels/terre-rouge-vernis.webp", "modele": "assets/modeles/terre-rouge.glb", "ombre": "assets/modeles/ombre-terre-rouge.webp", "verre": true, "contenu": {"couleur": "#B8654C", "clair": false}, "uRecto": 0.47, "uGeste": 0.86, "uInci": 0.14, "bouquet": ["assets/plantes/terre-rouge-geranium.svg", "assets/plantes/terre-rouge-menthe.svg", "assets/plantes/terre-rouge-lavande.svg"]}];
 export const ROUTINES = {"visage": {"grasse": [["rosee", "Nettoyer"], ["purete", "Purifier"], ["clarte", "Soigner"], ["terre-verte", "Une fois par semaine"]], "seche": [["rosee", "Nettoyer"], ["opulence", "Nourrir"], ["elixir-jardin", "Compléter"], ["terre-blanche", "Une fois par semaine"]], "sensible": [["rosee", "Nettoyer"], ["confort", "Apaiser"], ["elixir-jardin", "Compléter"], ["terre-blanche", "Une fois par semaine"]], "mature": [["rosee", "Nettoyer"], ["renaissance", "Régénérer"], ["tension", "Lisser"], ["opulence-f", "Nourrir"]], "terne": [["rosee", "Nettoyer"], ["bellemine", "Purifier"], ["elixir-garrigue", "Compléter"], ["terre-jaune", "Une fois par semaine"]]}, "corps": {"seche": [["lait", "Hydrater"], ["huile", "Nourrir"]], "fermete": [["lait-f", "Hydrater"], ["givre", "Tonifier"], ["elixir-epices", "Masser"]], "sensible": [["source", "Hydrater"], ["lait", "Adoucir"], ["brume", "Apaiser"]], "mains": [["ecorce", "Réparer"], ["ongle", "Fortifier"]]}, "cheveux": {"secs": [["sh-nutrition", "Laver"], ["baume", "Démêler"], ["huile", "Nourrir"]], "fins": [["sh-vitalite", "Laver"], ["baume", "Démêler"], ["oligo-elan", "Tonifier"]], "colores": [["sh-eclat", "Laver"], ["baume", "Démêler"], ["oligo-mineral", "Faire briller"]], "cuir": [["sh-ruche", "Laver"], ["oligo-calme", "Apaiser"], ["terre-blanche", "Une fois par semaine"]], "densite": [["sh-nature", "Laver"], ["racine", "Fortifier"], ["oligo-mineral", "Tonifier"]]}};
 export const SOLIDE = {"sh-nature": "galet-nature", "sh-vitalite": "galet-vitalite", "sh-nutrition": "galet-nutrition", "sh-eclat": "galet-eclat", "sh-ruche": "galet-ruche"};
 export const VENTES = ["renaissance", "sh-nature", "lait", "elixir-jardin", "rosee", "huile", "terre-rouge", "galet-nature"];
@@ -112,6 +112,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/renaissance-vernis.webp",
 "modele": "assets/modeles/renaissance.glb",
 "ombre": "assets/modeles/ombre-renaissance.webp",
+"verre": true,
+"contenu": {
+"couleur": "#EBD7A6",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -220,6 +225,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/tension-vernis.webp",
 "modele": "assets/modeles/tension.glb",
 "ombre": "assets/modeles/ombre-tension.webp",
+"verre": true,
+"contenu": {
+"couleur": "#F2EADD",
+"clair": false
+},
 "uRecto": 0.2,
 "uGeste": 0.2,
 "uInci": 0.66,
@@ -334,6 +344,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/purete-vernis.webp",
 "modele": "assets/modeles/purete.glb",
 "ombre": "assets/modeles/ombre-purete.webp",
+"verre": true,
+"contenu": {
+"couleur": "#E3EBD5",
+"clair": true
+},
 "uRecto": 0.47,
 "uGeste": 0.86,
 "uInci": 0.14,
@@ -438,6 +453,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/clarte-vernis.webp",
 "modele": "assets/modeles/clarte.glb",
 "ombre": "assets/modeles/ombre-clarte.webp",
+"verre": true,
+"contenu": {
+"couleur": "#EBD7A6",
+"clair": true
+},
 "uRecto": 0.2,
 "uGeste": 0.2,
 "uInci": 0.66,
@@ -551,6 +571,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/rosee-vernis.webp",
 "modele": "assets/modeles/rosee.glb",
 "ombre": "assets/modeles/ombre-rosee.webp",
+"verre": true,
+"contenu": {
+"couleur": "#EDF1EA",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -672,6 +697,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/bellemine-vernis.webp",
 "modele": "assets/modeles/bellemine.glb",
 "ombre": "assets/modeles/ombre-bellemine.webp",
+"verre": true,
+"contenu": {
+"couleur": "#F2EADD",
+"clair": false
+},
 "uRecto": 0.2,
 "uGeste": 0.2,
 "uInci": 0.66,
@@ -788,6 +818,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/confort-vernis.webp",
 "modele": "assets/modeles/confort.glb",
 "ombre": "assets/modeles/ombre-confort.webp",
+"verre": true,
+"contenu": {
+"couleur": "#F2EADD",
+"clair": false
+},
 "uRecto": 0.2,
 "uGeste": 0.2,
 "uInci": 0.66,
@@ -889,6 +924,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/opulence-vernis.webp",
 "modele": "assets/modeles/opulence.glb",
 "ombre": "assets/modeles/ombre-opulence.webp",
+"verre": true,
+"contenu": {
+"couleur": "#F2EADD",
+"clair": false
+},
 "uRecto": 0.17,
 "uGeste": 0.5,
 "uInci": 0.74,
@@ -997,6 +1037,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/opulence-f-vernis.webp",
 "modele": "assets/modeles/opulence-f.glb",
 "ombre": "assets/modeles/ombre-opulence-f.webp",
+"verre": true,
+"contenu": {
+"couleur": "#F2EADD",
+"clair": false
+},
 "uRecto": 0.17,
 "uGeste": 0.5,
 "uInci": 0.74,
@@ -1091,6 +1136,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/elixir-foret-vernis.webp",
 "modele": "assets/modeles/elixir-foret.glb",
 "ombre": "assets/modeles/ombre-elixir-foret.webp",
+"verre": true,
+"contenu": {
+"couleur": "#D9A443",
+"clair": true
+},
 "uRecto": 0.2,
 "uGeste": 0.2,
 "uInci": 0.66,
@@ -1187,6 +1237,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/elixir-fraicheur-vernis.webp",
 "modele": "assets/modeles/elixir-fraicheur.glb",
 "ombre": "assets/modeles/ombre-elixir-fraicheur.webp",
+"verre": true,
+"contenu": {
+"couleur": "#D9A443",
+"clair": true
+},
 "uRecto": 0.2,
 "uGeste": 0.2,
 "uInci": 0.66,
@@ -1285,6 +1340,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/elixir-garrigue-vernis.webp",
 "modele": "assets/modeles/elixir-garrigue.glb",
 "ombre": "assets/modeles/ombre-elixir-garrigue.webp",
+"verre": true,
+"contenu": {
+"couleur": "#D9A443",
+"clair": true
+},
 "uRecto": 0.2,
 "uGeste": 0.2,
 "uInci": 0.66,
@@ -1385,6 +1445,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/elixir-jardin-vernis.webp",
 "modele": "assets/modeles/elixir-jardin.glb",
 "ombre": "assets/modeles/ombre-elixir-jardin.webp",
+"verre": true,
+"contenu": {
+"couleur": "#D9A443",
+"clair": true
+},
 "uRecto": 0.2,
 "uGeste": 0.2,
 "uInci": 0.66,
@@ -1484,6 +1549,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/elixir-epices-vernis.webp",
 "modele": "assets/modeles/elixir-epices.glb",
 "ombre": "assets/modeles/ombre-elixir-epices.webp",
+"verre": true,
+"contenu": {
+"couleur": "#D9A443",
+"clair": true
+},
 "uRecto": 0.2,
 "uGeste": 0.2,
 "uInci": 0.66,
@@ -1581,6 +1651,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/lait-vernis.webp",
 "modele": "assets/modeles/lait.glb",
 "ombre": "assets/modeles/ombre-lait.webp",
+"verre": true,
+"contenu": {
+"couleur": "#F2EADD",
+"clair": false
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -1691,6 +1766,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/lait-f-vernis.webp",
 "modele": "assets/modeles/lait-f.glb",
 "ombre": "assets/modeles/ombre-lait-f.webp",
+"verre": true,
+"contenu": {
+"couleur": "#F2EADD",
+"clair": false
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -1788,6 +1868,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/huile-vernis.webp",
 "modele": "assets/modeles/huile.glb",
 "ombre": "assets/modeles/ombre-huile.webp",
+"verre": true,
+"contenu": {
+"couleur": "#D9A443",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -1869,6 +1954,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/source-vernis.webp",
 "modele": "assets/modeles/source.glb",
 "ombre": "assets/modeles/ombre-source.webp",
+"verre": true,
+"contenu": {
+"couleur": "#E3EBD5",
+"clair": true
+},
 "uRecto": 0.47,
 "uGeste": 0.86,
 "uInci": 0.14,
@@ -1983,6 +2073,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/givre-vernis.webp",
 "modele": "assets/modeles/givre.glb",
 "ombre": "assets/modeles/ombre-givre.webp",
+"verre": true,
+"contenu": {
+"couleur": "#E3EBD5",
+"clair": true
+},
 "uRecto": 0.47,
 "uGeste": 0.86,
 "uInci": 0.14,
@@ -2084,6 +2179,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/ecorce-vernis.webp",
 "modele": "assets/modeles/ecorce.glb",
 "ombre": "assets/modeles/ombre-ecorce.webp",
+"verre": true,
+"contenu": {
+"couleur": "#F2EADD",
+"clair": false
+},
 "uRecto": 0.47,
 "uGeste": 0.86,
 "uInci": 0.14,
@@ -2171,6 +2271,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/brume-vernis.webp",
 "modele": "assets/modeles/brume.glb",
 "ombre": "assets/modeles/ombre-brume.webp",
+"verre": true,
+"contenu": {
+"couleur": "#EDF1EA",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -2256,6 +2361,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/ongle-vernis.webp",
 "modele": "assets/modeles/ongle.glb",
 "ombre": "assets/modeles/ombre-ongle.webp",
+"verre": true,
+"contenu": {
+"couleur": "#EFE4CC",
+"clair": true
+},
 "uRecto": 0.2,
 "uGeste": 0.2,
 "uInci": 0.66,
@@ -2361,6 +2471,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/sh-nature-vernis.webp",
 "modele": "assets/modeles/sh-nature.glb",
 "ombre": "assets/modeles/ombre-sh-nature.webp",
+"verre": true,
+"contenu": {
+"couleur": "#E6C68C",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -2474,6 +2589,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/sh-vitalite-vernis.webp",
 "modele": "assets/modeles/sh-vitalite.glb",
 "ombre": "assets/modeles/ombre-sh-vitalite.webp",
+"verre": true,
+"contenu": {
+"couleur": "#E6C68C",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -2590,6 +2710,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/sh-nutrition-vernis.webp",
 "modele": "assets/modeles/sh-nutrition.glb",
 "ombre": "assets/modeles/ombre-sh-nutrition.webp",
+"verre": true,
+"contenu": {
+"couleur": "#E6C68C",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -2701,6 +2826,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/sh-eclat-vernis.webp",
 "modele": "assets/modeles/sh-eclat.glb",
 "ombre": "assets/modeles/ombre-sh-eclat.webp",
+"verre": true,
+"contenu": {
+"couleur": "#E6C68C",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -2811,6 +2941,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/sh-eclat-r-vernis.webp",
 "modele": "assets/modeles/sh-eclat-r.glb",
 "ombre": "assets/modeles/ombre-sh-eclat-r.webp",
+"verre": true,
+"contenu": {
+"couleur": "#E6C68C",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -2922,6 +3057,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/sh-maree-vernis.webp",
 "modele": "assets/modeles/sh-maree.glb",
 "ombre": "assets/modeles/ombre-sh-maree.webp",
+"verre": true,
+"contenu": {
+"couleur": "#E6C68C",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -3029,6 +3169,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/sh-ruche-vernis.webp",
 "modele": "assets/modeles/sh-ruche.glb",
 "ombre": "assets/modeles/ombre-sh-ruche.webp",
+"verre": true,
+"contenu": {
+"couleur": "#E6C68C",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -3119,6 +3264,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/baume-vernis.webp",
 "modele": "assets/modeles/baume.glb",
 "ombre": "assets/modeles/ombre-baume.webp",
+"verre": true,
+"contenu": {
+"couleur": "#F2EADD",
+"clair": false
+},
 "uRecto": 0.47,
 "uGeste": 0.86,
 "uInci": 0.14,
@@ -3213,6 +3363,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/jade-vernis.webp",
 "modele": "assets/modeles/jade.glb",
 "ombre": "assets/modeles/ombre-jade.webp",
+"verre": true,
+"contenu": {
+"couleur": "#F2EADD",
+"clair": false
+},
 "uRecto": 0.47,
 "uGeste": 0.86,
 "uInci": 0.14,
@@ -3305,6 +3460,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/fluide-vernis.webp",
 "modele": "assets/modeles/fluide.glb",
 "ombre": "assets/modeles/ombre-fluide.webp",
+"verre": true,
+"contenu": {
+"couleur": "#E3EBD5",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -3404,6 +3564,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/equilibre-vernis.webp",
 "modele": "assets/modeles/equilibre.glb",
 "ombre": "assets/modeles/ombre-equilibre.webp",
+"verre": true,
+"contenu": {
+"couleur": "#E3EBD5",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -3512,6 +3677,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/racine-vernis.webp",
 "modele": "assets/modeles/racine.glb",
 "ombre": "assets/modeles/ombre-racine.webp",
+"verre": true,
+"contenu": {
+"couleur": "#E3EBD5",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -3623,6 +3793,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/oligo-elan-vernis.webp",
 "modele": "assets/modeles/oligo-elan.glb",
 "ombre": "assets/modeles/ombre-oligo-elan.webp",
+"verre": true,
+"contenu": {
+"couleur": "#EDF1EA",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -3748,6 +3923,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/oligo-calme-vernis.webp",
 "modele": "assets/modeles/oligo-calme.glb",
 "ombre": "assets/modeles/ombre-oligo-calme.webp",
+"verre": true,
+"contenu": {
+"couleur": "#E3EBD5",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -3830,6 +4010,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/oligo-mineral-vernis.webp",
 "modele": "assets/modeles/oligo-mineral.glb",
 "ombre": "assets/modeles/ombre-oligo-mineral.webp",
+"verre": true,
+"contenu": {
+"couleur": "#EDF1EA",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.14,
 "uInci": 0.86,
@@ -3941,6 +4126,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/terre-verte-vernis.webp",
 "modele": "assets/modeles/terre-verte.glb",
 "ombre": "assets/modeles/ombre-terre-verte.webp",
+"verre": true,
+"contenu": {
+"couleur": "#8C9A6A",
+"clair": false
+},
 "uRecto": 0.47,
 "uGeste": 0.86,
 "uInci": 0.14,
@@ -4053,6 +4243,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/terre-blanche-vernis.webp",
 "modele": "assets/modeles/terre-blanche.glb",
 "ombre": "assets/modeles/ombre-terre-blanche.webp",
+"verre": true,
+"contenu": {
+"couleur": "#E6DFD1",
+"clair": false
+},
 "uRecto": 0.47,
 "uGeste": 0.86,
 "uInci": 0.14,
@@ -4179,6 +4374,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/terre-rouge-vernis.webp",
 "modele": "assets/modeles/terre-rouge.glb",
 "ombre": "assets/modeles/ombre-terre-rouge.webp",
+"verre": true,
+"contenu": {
+"couleur": "#B8654C",
+"clair": false
+},
 "uRecto": 0.47,
 "uGeste": 0.86,
 "uInci": 0.14,
@@ -4298,6 +4498,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/terre-jaune-vernis.webp",
 "modele": "assets/modeles/terre-jaune.glb",
 "ombre": "assets/modeles/ombre-terre-jaune.webp",
+"verre": true,
+"contenu": {
+"couleur": "#D3A95C",
+"clair": false
+},
 "uRecto": 0.47,
 "uGeste": 0.86,
 "uInci": 0.14,
@@ -4405,6 +4610,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/terre-grise-vernis.webp",
 "modele": "assets/modeles/terre-grise.glb",
 "ombre": "assets/modeles/ombre-terre-grise.webp",
+"verre": true,
+"contenu": {
+"couleur": "#8E8F89",
+"clair": false
+},
 "uRecto": 0.47,
 "uGeste": 0.86,
 "uInci": 0.14,
@@ -4519,6 +4729,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/galet-nature-vernis.webp",
 "modele": "assets/modeles/galet-nature.glb",
 "ombre": "assets/modeles/ombre-galet-nature.webp",
+"verre": false,
+"contenu": {
+"couleur": "#E6C68C",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.5,
 "uInci": 0.5,
@@ -4621,6 +4836,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/galet-vitalite-vernis.webp",
 "modele": "assets/modeles/galet-vitalite.glb",
 "ombre": "assets/modeles/ombre-galet-vitalite.webp",
+"verre": false,
+"contenu": {
+"couleur": "#E6C68C",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.5,
 "uInci": 0.5,
@@ -4730,6 +4950,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/galet-nutrition-vernis.webp",
 "modele": "assets/modeles/galet-nutrition.glb",
 "ombre": "assets/modeles/ombre-galet-nutrition.webp",
+"verre": false,
+"contenu": {
+"couleur": "#E6C68C",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.5,
 "uInci": 0.5,
@@ -4822,6 +5047,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/galet-eclat-vernis.webp",
 "modele": "assets/modeles/galet-eclat.glb",
 "ombre": "assets/modeles/ombre-galet-eclat.webp",
+"verre": false,
+"contenu": {
+"couleur": "#E6C68C",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.5,
 "uInci": 0.5,
@@ -4938,6 +5168,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/galet-maree-vernis.webp",
 "modele": "assets/modeles/galet-maree.glb",
 "ombre": "assets/modeles/ombre-galet-maree.webp",
+"verre": false,
+"contenu": {
+"couleur": "#E6C68C",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.5,
 "uInci": 0.5,
@@ -5032,6 +5267,11 @@ export const PRODUITS = [
 "vernis": "assets/labels/galet-ruche-vernis.webp",
 "modele": "assets/modeles/galet-ruche.glb",
 "ombre": "assets/modeles/ombre-galet-ruche.webp",
+"verre": false,
+"contenu": {
+"couleur": "#E6C68C",
+"clair": true
+},
 "uRecto": 0.5,
 "uGeste": 0.5,
 "uInci": 0.5,

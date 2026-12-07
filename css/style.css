@@ -190,6 +190,8 @@ body.sombre .accueil .bouton { background: var(--ivoire); color: var(--vert); }
 .questions details[open] summary::after { content: "–"; }
 .questions details p { padding: 0 2.5rem 1.3rem 0; max-width: 40em; }
 
+.images .interieur { padding-top: 0; } .images .pseudo { font: italic 400 1.1rem var(--chapo); color: var(--doux); }
+.mosaique { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .6rem; margin-top: 1.6rem; } .mosaique img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
 .lettre { background: var(--sauge-claire); }
 .lettre h2 { margin-bottom: .6rem; }
 .lettre form { margin-top: .4rem; }
@@ -241,6 +243,7 @@ body.sombre .accueil .bouton { background: var(--ivoire); color: var(--vert); }
   .inci { font-size: .8rem; line-height: 1.45; }
   .etape .compo > div { grid-template-columns: 1fr; gap: 0; } .etape .compo { gap: .35rem; } .etape .compo dt { font-size: 1rem; } .etape .compo dd { font-size: .84rem; line-height: 1.35; } .recit { font-size: 1.08rem; }
   .reperes { right: .5rem; top: 30%; }
+  .mosaique { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .interieur.cote { grid-template-columns: 1fr; gap: 1.6rem; } .cote > h2 { position: static; } .portes h2 { margin-bottom: 0; }
   .deux { grid-template-columns: 1fr; } .services { grid-template-columns: 1fr; } .portes .interieur { grid-template-columns: 1fr; } .suite { display: none; } .valeurs li { grid-template-columns: 7.5rem 1fr; }
   .fiche[open] { grid-template-columns: 1fr; overflow-y: auto; } .f-visuel { min-height: 12rem; padding: 1.2rem; } .f-visuel img { width: 7.5rem; } .f-texte { padding: 1.5rem 1.4rem; max-height: none; overflow: visible; }

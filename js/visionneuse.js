@@ -2,7 +2,7 @@
 // On le fait tourner à la souris, au doigt ou au clavier ; trois boutons l'amènent sur le recto, le geste, les ingrédients.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { studio, matieres, formeArche, ARCHE, MM } from './scene.js';
+import { studio, matieres, habiller, formeArche, ARCHE, MM } from './scene.js';
 
 const FOV = 30, TAN = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
 const borne = (t) => Math.min(1, Math.max(0, t));
@@ -44,7 +44,7 @@ export function creerVisionneuse({ canvas, soin: h, calme = false, surPret }) {
   const m = matieres(h, { carte: tex(h.texture, true), vernis: tex(h.vernis, false), verso: h.verso ? tex(h.verso, true) : null });
   let hauteur = (h.etiquette[1] + 60) * MM, largeur = h.diametre * MM;
   new GLTFLoader(gestion).load(h.modele, (g) => {
-    g.scene.traverse((o) => { if (o.isMesh) { o.material = m[o.name] || m.defaut; if (o.material.transparent) o.renderOrder = 2; } });
+    habiller(g.scene, m);
     tourne.add(g.scene);
     const b = new THREE.Box3().setFromObject(g.scene); hauteur = b.max.y; largeur = b.max.x - b.min.x; cadrer();
   });
@@ -78,7 +78,7 @@ export function creerVisionneuse({ canvas, soin: h, calme = false, surPret }) {
     const q = calme ? 1 : 1 - Math.exp(-dt * 8), en = sortie((entree - 0.15) / 1.0);
     tourne.rotation.y += (cibleRot + (1 - en) * 1.6 - tourne.rotation.y) * q;
     incl.position.y = (1 - en) * -1.2 + (calme ? 0 : Math.sin(temps * 0.9) * 0.008);
-    ombre.material.opacity = 0.5 * en;
+    ombre.material.opacity = (h.verre ? 0.36 : 0.5) * en;
     archeG.scale.y = archeG.scale.x * rebond(entree / 0.9);
     const pousse = borne((entree - 0.8) / 1.2);
     for (const pl of plantes) {

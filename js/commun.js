@@ -2,6 +2,18 @@
 // Maquette : le panier, les commandes et le compte vivent dans le navigateur (localStorage). Rien n'est envoyé.
 import { GAMMES, PRODUITS, COFFRETS, BOUTIQUES, ROUTINES, SOLIDE, VENTES, BESOINS, GROUPES } from './data.js';
 
+// ---------------------------------------------------------------- le back-office (coulisses.html) : ses changements s'appliquent à tout le site
+// Dans la vraie vie, Shopify est la source unique : le site, les caisses et les catalogues lisent la même fiche. Ici, la mémoire du navigateur joue ce rôle.
+const lireBO = () => { try { return JSON.parse(localStorage.getItem('leone-admin')) || { produits: {}, stocks: {} }; } catch { return { produits: {}, stocks: {} }; } };
+export const backoffice = {
+  lire: lireBO,
+  ecrire(v) { try { localStorage.setItem('leone-admin', JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer() { try { localStorage.removeItem('leone-admin'); } catch { /* rien */ } },
+};
+const BO = lireBO(); BO.produits ||= {}; BO.stocks ||= {}; backoffice.etat = BO;      // un seul objet, partagé avec le back-office
+for (const p of PRODUITS) if (BO.produits[p.cle]) Object.assign(p, BO.produits[p.cle]);
+export const enLigne = (p) => p.enLigne !== false;
+
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const parCle = Object.fromEntries(PRODUITS.map((p) => [p.cle, p]));
@@ -44,10 +56,17 @@ export const compte = { lire: () => lire('leone-compte', { prenom: '', boutique:
 export const maBoutique = () => BOUTIQUES.find((b) => b.id === compte.lire().boutique) || null;
 
 // ---------------------------------------------------------------- stock (fictif, mais stable : même soin, même boutique, même réponse)
-export function stock(cle, idBoutique) {
+// la quantité en rayon : celle saisie dans le back-office, sinon une valeur fictive tirée du nom du soin et de la boutique
+export function quantite(cle, idBoutique) {
+  const saisie = BO.stocks?.[cle]?.[idBoutique];
+  if (saisie !== undefined) return saisie;
   let h = 2166136261; for (const ch of cle + '#' + idBoutique) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
-  const v = (h >>> 0) % 10;
-  return v < 6 ? { etat: 'oui', texte: 'En stock' } : v < 8 ? { etat: 'peu', texte: 'Dernières pièces' } : { etat: 'non', texte: 'Sur commande, en boutique sous 3 jours' };
+  const v = (h >>> 0) % 10, w = (h >>> 8) % 11;
+  return v < 7 ? 4 + w : v < 9 ? 1 + (w % 3) : 0;
+}
+export function stock(cle, idBoutique) {
+  const n = quantite(cle, idBoutique);
+  return n > 3 ? { etat: 'oui', texte: 'En stock' } : n > 0 ? { etat: 'peu', texte: 'Dernières pièces' } : { etat: 'non', texte: 'Sur commande, en boutique sous 3 jours' };
 }
 
 // ---------------------------------------------------------------- la composition en clair : les ingrédients dits en français, rangés par rôle
@@ -83,7 +102,7 @@ export function recitFormule(p) {
 
 // ---------------------------------------------------------------- vendre : meilleures ventes, rituel, ajout en un geste
 export const SEUIL_LIVRAISON = 49, PORT = 4.9;
-export const meilleures = VENTES.map((cle) => parCle[cle]);          // classement INVENTÉ pour la maquette
+export const meilleures = VENTES.map((cle) => parCle[cle]).filter(enLigne);          // classement INVENTÉ pour la maquette
 const petit = (p) => p.prix.indexOf(Math.min(...p.prix));            // la plus petite contenance : c'est elle que l'ajout rapide met au panier
 export const prixDes = (p) => `${p.prix.length > 1 ? 'dès ' : ''}${euros(Math.min(...p.prix))}`;
 // le prix ramené à 100 ml (ou 100 g), comme en rayon
@@ -159,7 +178,7 @@ export function entete({ accueil = false } = {}) {
   majPanier();
   if (!$('.pied')) document.body.append(el(`<footer class="pied">
     <img src="assets/logo/leone-logo-vertical-inverse.svg" alt="Maison Léone" width="188" height="140">
-    <nav aria-label="Liens de pied de page">${LIENS.map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}<a href="compte.html">Mon compte</a></nav>
+    <nav aria-label="Liens de pied de page">${LIENS.map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}<a href="compte.html">Mon compte</a><a href="coulisses.html">Les coulisses (équipe)</a></nav>
     <p>Maison Léone est une marque fictive, créée pour un projet d'école par l'agence Corecom. Les prix, les boutiques, les stocks et le classement des ventes sont inventés ; aucune commande n'est réelle.</p></footer>`));
   addEventListener('storage', majPanier);
 }

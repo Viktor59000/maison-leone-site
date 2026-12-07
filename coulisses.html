@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Les coulisses — Maison Léone</title>
+<meta name="description" content="Maquette du back-office de Maison Léone : une fiche par soin, les stocks des 50 boutiques, les commandes et les canaux de vente.">
+<meta name="theme-color" content="#0C4236">
+<link rel="icon" href="assets/logo/favicon.ico" sizes="any">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/coulisses.css">
+</head>
+<body class="bo">
+<noscript><p style="padding:2rem 1.5rem;max-width:40rem;margin:auto;font:1.1rem/1.5 sans-serif">Ce back-office a besoin de JavaScript. Activez-le dans votre navigateur, puis rechargez la page.</p></noscript>
+<a class="evitement" href="#bo-contenu">Aller au contenu</a>
+<header class="bo-tete">
+  <a class="marque" href="index.html" aria-label="Maison Léone, retour au site"><img src="assets/logo/leone-logo-horizontal-inverse.svg" alt="" width="131" height="48"></a>
+  <p class="bo-titre">Les coulisses <span>maquette du back-office Shopify recommandé</span></p>
+  <a class="bo-retour" href="index.html">Voir le site</a>
+</header>
+<div class="bo-cadre">
+  <nav class="bo-nav" aria-label="Sections du back-office">
+    <a href="#tableau" data-vue="tableau">Tableau de bord</a>
+    <a href="#produits" data-vue="produits">Produits</a>
+    <a href="#commandes" data-vue="commandes">Commandes</a>
+    <a href="#stocks" data-vue="stocks">Stocks des boutiques</a>
+    <a href="#canaux" data-vue="canaux">Canaux et flux</a>
+  </nav>
+  <main class="bo-main" id="bo-contenu" tabindex="-1"></main>
+</div>
+<div class="bo-tiroir" id="tiroir" hidden>
+  <div class="bo-voile" data-fermer></div>
+  <section class="bo-panneau" role="dialog" aria-modal="true" aria-labelledby="ed-titre" id="panneau"></section>
+</div>
+<div id="annonce" class="annonce" role="status" aria-live="polite"></div>
+<script type="module" src="js/coulisses.js"></script>
+</body>
+</html>

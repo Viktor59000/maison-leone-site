@@ -7,6 +7,13 @@ const p = parCle[params.get('c')];
 if (!p) { location.replace('soins.html'); await new Promise(() => {}); }   // adresse d'un soin qui n'existe pas : retour au catalogue, et on s'arrête là
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches || params.has('calme');
 document.title = `${p.nom} — Maison Léone`;
+// la fiche décrite pour les moteurs de recherche et les assistants d'IA (schema.org) : nom, marque, prix, ingrédients, disponibilité
+document.head.append(Object.assign(document.createElement('script'), { type: 'application/ld+json', textContent: JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Product', name: p.nom, description: `${p.fonction}. ${p.pourQui}`.trim(), brand: { '@type': 'Brand', name: 'Maison Léone' },
+  category: nomGamme[p.gamme], image: new URL(`assets/packs/${p.cle}.webp`, location.href).href, countryOfOrigin: 'FR',
+  additionalProperty: [{ '@type': 'PropertyValue', name: 'Ingrédients', value: p.inci }, { '@type': 'PropertyValue', name: 'Vegan', value: p.vegan ? 'oui' : 'non (propolis)' }],
+  offers: p.contenances.map((c, i) => ({ '@type': 'Offer', name: c, price: p.prix[i].toFixed(2), priceCurrency: 'EUR', availability: p.enLigne === false ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock', url: location.href })),
+}) }));
 
 // ---------------------------------------------------------------- textes
 $('#fil-famille').textContent = nomGamme[p.gamme]; $('#fil-famille').href = `soins.html?famille=${p.gamme}`; $('#fil-nom').textContent = p.nom;
@@ -61,6 +68,7 @@ if (R) {
 }
 
 // ---------------------------------------------------------------- sur téléphone : le bouton d'achat reste sous le pouce quand il sort de l'écran
+if (p.enLigne === false) for (const b of [$('#ajouter'), $('#barre-ajouter')]) { b.disabled = true; b.textContent = 'Indisponible en ligne'; }      // retiré de la vente en ligne depuis le back-office
 $('#barre-nom').textContent = p.nom; $('#barre-ajouter').addEventListener('click', () => $('#ajouter').click());
 if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { $('#barre').hidden = e.isIntersecting; document.body.classList.toggle('barre-vue', !e.isIntersecting); }).observe($('#ajouter'));
 
