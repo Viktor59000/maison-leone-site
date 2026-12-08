@@ -37,6 +37,7 @@ function afficher(focus) {
     $('#titre').textContent = 'Le diagnostic'; $('#chapo').hidden = i > 0;
   } else {
     const R = routine(), total = R.reduce((s, g) => s + Math.min(...g.soin.prix), 0);
+    try { localStorage.setItem('leone-diagnostic', JSON.stringify({ zone: r.zone, besoin: r.besoin, date: new Date().toISOString() })); } catch { /* navigation privée */ }      // la fiche CRM retient le besoin
     $('#titre').textContent = 'Votre routine'; $('#chapo').hidden = false; $('#chapo').textContent = `${BESOINS[r.besoin]} : ${R.length} gestes, dans cet ordre.`;
     quiz.innerHTML = `<ol class="tuiles routine"></ol>
       <div class="ligne-a total-r"><button class="bouton fort" type="button" id="tout">Ajouter les ${R.length} soins au panier</button><span><b>${euros(total)}</b> dans la plus petite contenance <small>(prix fictifs)</small></span><button class="bouton second" type="button" id="refaire">Recommencer</button></div>`;

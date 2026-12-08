@@ -134,7 +134,8 @@ $('#inscription').addEventListener('submit', (e) => {
   const champ = $('#mail'), retour = $('#retour');
   if (!champ.value.trim()) { retour.textContent = 'Indiquez une adresse e-mail pour vous inscrire.'; retour.className = 'retour erreur'; champ.focus(); return; }
   if (!champ.checkValidity()) { retour.textContent = "Cette adresse ne semble pas complète. Vérifiez qu'elle contient un @ et un nom de domaine."; retour.className = 'retour erreur'; champ.focus(); return; }
-  retour.textContent = "Inscription notée. Ce site est une démonstration : aucune adresse n'est enregistrée ni envoyée."; retour.className = 'retour'; champ.value = '';
+  try { const L = JSON.parse(localStorage.getItem('leone-lettre')) || []; L.unshift({ mail: champ.value.trim(), date: new Date().toISOString() }); localStorage.setItem('leone-lettre', JSON.stringify(L.slice(0, 20))); } catch { /* navigation privée */ }
+  retour.textContent = "Inscription notée. Démonstration : l'adresse reste dans ce navigateur, rien n'est envoyé. Elle apparaît dans les coulisses, côté HubSpot."; retour.className = 'retour'; champ.value = '';
 });
 
 // ---------------------------------------------------------------- démarrage
