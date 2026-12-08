@@ -13,6 +13,9 @@ export const backoffice = {
 const BO = lireBO(); BO.produits ||= {}; BO.stocks ||= {}; backoffice.etat = BO;      // un seul objet, partagé avec le back-office
 for (const p of PRODUITS) if (BO.produits[p.cle]) Object.assign(p, BO.produits[p.cle]);
 export const enLigne = (p) => p.enLigne !== false;
+// les titres et descriptions publiés depuis Shopify › Contenus (le CMS) : ils remplacent ceux de la page
+const SEO = BO.seo?.[location.pathname.split('/').pop() || 'index.html'];
+if (SEO) { if (SEO.titre) document.title = SEO.titre; if (SEO.description) document.querySelector('meta[name="description"]')?.setAttribute('content', SEO.description); }
 
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -178,7 +181,7 @@ export function entete({ accueil = false } = {}) {
   majPanier();
   if (!$('.pied')) document.body.append(el(`<footer class="pied">
     <img src="assets/logo/leone-logo-vertical-inverse.svg" alt="Maison Léone" width="188" height="140">
-    <nav aria-label="Liens de pied de page">${LIENS.map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}<a href="compte.html">Mon compte</a><a href="coulisses.html">Les coulisses (équipe)</a></nav>
+    <nav aria-label="Liens de pied de page">${LIENS.map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}<a href="compte.html">Mon compte</a><a href="coulisses.html">Les coulisses (équipe)</a><a href="https://www.instagram.com/maisonleone33/" rel="noopener">Instagram</a></nav>
     <p>Maison Léone est une marque fictive, créée pour un projet d'école par l'agence Corecom. Les prix, les boutiques, les stocks et le classement des ventes sont inventés ; aucune commande n'est réelle.</p></footer>`));
   addEventListener('storage', majPanier);
 }

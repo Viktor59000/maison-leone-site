@@ -18,19 +18,24 @@
 <a class="evitement" href="#bo-contenu">Aller au contenu</a>
 <header class="bo-tete">
   <a class="marque" href="index.html" aria-label="Maison Léone, retour au site"><img src="assets/logo/leone-logo-horizontal-inverse.svg" alt="" width="131" height="48"></a>
-  <p class="bo-titre">Les coulisses <span>maquette des outils recommandés : Quable, Shopify, Odoo, HubSpot</span></p>
+  <p class="bo-titre">Les coulisses <span>maquette des outils : Quable, Shopify, Odoo, HubSpot</span></p>
+  <label class="bo-role">Connectée en tant que<select id="role"></select></label>
   <a class="bo-retour" href="index.html">Voir le site</a>
 </header>
 <div class="bo-cadre">
   <nav class="bo-nav" aria-label="Outils de l'équipe">
-    <a href="#tableau" data-vue="tableau">Vue d'ensemble</a>
+    <a href="#tableau" data-vue="tableau">Aujourd'hui</a>
     <p class="bo-groupe q">Quable <span>catalogue</span></p>
     <a href="#pim-fiches" data-vue="pim-fiches">Fiches produits</a>
     <a href="#pim-medias" data-vue="pim-medias">Médias</a>
     <a href="#pim-validation" data-vue="pim-validation">À valider</a>
-    <p class="bo-groupe s">Shopify <span>boutique</span></p>
+    <p class="bo-groupe s">Shopify <span>vente</span></p>
+    <a href="#cms-contenus" data-vue="cms-contenus">Contenus du site</a>
+    <a href="#oms-prix" data-vue="oms-prix">Produits et prix</a>
     <a href="#oms-commandes" data-vue="oms-commandes">Commandes</a>
+    <a href="#pos-caisse" data-vue="pos-caisse">Caisse en boutique</a>
     <a href="#oms-canaux" data-vue="oms-canaux">Canaux de vente</a>
+    <a href="#analytics" data-vue="analytics">Performances</a>
     <p class="bo-groupe o">Odoo <span>stocks</span></p>
     <a href="#erp-stocks" data-vue="erp-stocks">Stocks des boutiques</a>
     <a href="#erp-reassort" data-vue="erp-reassort">Réassort</a>
@@ -39,6 +44,7 @@
     <a href="#crm-campagnes" data-vue="crm-campagnes">Segments et campagnes</a>
     <p class="bo-groupe">Ensemble</p>
     <a href="#flux" data-vue="flux">Écosystème et flux</a>
+    <a href="#archi" data-vue="archi">Architecture et rôles</a>
   </nav>
   <main class="bo-main" id="bo-contenu" tabindex="-1"></main>
 </div>

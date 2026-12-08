@@ -32,7 +32,7 @@ body.int { background: var(--ivoire); color: var(--terre); }
 .vide { padding: 3rem 0; text-align: center; color: var(--sauge-foncee); } .vide p { margin-bottom: 1.2rem; font: italic 400 1.15rem var(--chapo); }
 .carte em { font: 600 .98rem var(--texte); font-style: normal; }
 .annonce { position: fixed; left: 50%; bottom: 1.4rem; z-index: 60; translate: -50% 150%; display: flex; gap: 1rem; align-items: center; background: var(--vert); color: var(--ivoire); padding: .8rem 1.3rem; border-radius: 999px; box-shadow: 0 10px 30px -12px rgba(12, 66, 54, .7); transition: translate .35s cubic-bezier(.2, .7, .2, 1); max-width: calc(100% - 2rem); font-size: .95rem; }
-.annonce.vu { translate: -50% 0; } .annonce a { color: var(--ivoire); font-weight: 600; text-underline-offset: .2em; white-space: nowrap; padding-block: .4rem; }
+.annonce:not(.vu) { visibility: hidden; transition: translate .35s, visibility 0s .35s; } .annonce.vu { translate: -50% 0; } .annonce a { color: var(--ivoire); font-weight: 600; text-underline-offset: .2em; white-space: nowrap; padding-block: .4rem; }
 .annonce { padding-right: .5rem; } .annonce .fermer-a { width: 2.5rem; height: 2.5rem; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; line-height: 1; color: var(--ivoire); } .annonce .fermer-a:hover { background: rgba(252, 246, 240, .16); }
 .nb.saut { animation: saut .5s cubic-bezier(.2, .7, .2, 1); } @keyframes saut { 40% { scale: 1.45; } }
 label.champ { display: grid; gap: .35rem; font-weight: 600; color: var(--vert); font-size: .92rem; }

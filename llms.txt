@@ -1,0 +1,24 @@
+# Maison Léone
+
+> Maison Léone est une marque française de cosmétiques naturels (marque fictive, créée pour un projet d'école). 48 soins pour le visage, le corps et les cheveux, fabriqués en France, vendus en ligne et dans 50 boutiques. Chaque flacon montre les plantes de sa formule.
+
+Ce fichier résume le site pour les assistants IA. Les prix, les boutiques et les stocks de la maquette sont inventés.
+
+## Pages
+
+- [Les soins](soins.html) : les 48 soins, à filtrer par famille, besoin (peau sèche, sensible, mature, cheveux…) ou plante.
+- [Meilleures ventes](soins.html?selection=ventes) : les soins les plus choisis.
+- [Diagnostic](diagnostic.html) : quelques questions, et une routine de soins composée selon le besoin.
+- [Coffrets](coffrets.html) : des coffrets pour offrir ou pour commencer.
+- [L'herbier](herbier.html) : de chaque plante vers les soins qui la contiennent.
+- [Les boutiques](boutiques.html) : les 50 boutiques et le stock de chaque soin, pour réserver et essayer.
+
+## Ce qu'il faut savoir
+
+- Chaque fiche décrit le soin en données structurées (schema.org Product) : nom, prix, contenances, ingrédients, disponibilité.
+- Les ingrédients sont donnés dans la liste de l'étiquette et expliqués en mots simples.
+- Recevoir son soin : livraison à domicile, retrait en boutique, ou réservation en boutique pour l'essayer avant d'acheter.
+
+## Catalogue
+
+- [Flux catalogue](exports/flux-catalogue.tsv) : tous les soins et leurs contenances, au format des catalogues Google, Meta et Pinterest.
